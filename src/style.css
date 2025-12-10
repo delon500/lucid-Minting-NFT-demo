@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer components {
+  /* Sleek, translucent input fields */
+  .input-pro {
+    @apply w-full mt-2 px-4 py-3 bg-slate-900/50 border border-slate-700/50 rounded-xl text-slate-200 placeholder-slate-500 outline-none transition-all duration-200 focus:border-indigo-500/50 focus:bg-slate-900 focus:ring-2 focus:ring-indigo-500/20 backdrop-blur-sm;
+  }
+  
+  /* The base "gradient button" look */
+  .btn-gradient {
+    @apply bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] border border-white/10;
+  }
+}
+
+/* State overrides triggered by main.ts 
+   We use !important via the "!" prefix to override the default button gradient.
+*/
+
+.connecting {
+  @apply !from-slate-700 !to-slate-800 !text-slate-400 !border-slate-600 !cursor-wait !shadow-none;
+}
+
+.connected {
+  /* Success Gradient (Emerald to Teal) */
+  @apply !from-emerald-500 !to-teal-600 !border-emerald-400/30 !shadow-emerald-500/20 hover:!shadow-emerald-500/40;
+}
+
+.error {
+  /* Error Gradient (Red to Rose) */
+  @apply !from-red-600 !to-rose-600 !border-red-400/30 !shadow-red-500/20;
+}
